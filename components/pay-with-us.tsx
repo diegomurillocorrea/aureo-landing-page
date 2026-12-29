@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { requirements } from "@/lib/content";
 import { whatsappHref } from "@/lib/site";
 import { ButtonLink } from "./button-link";
@@ -9,18 +9,24 @@ export function PayWithUs() {
     <section className="bg-ambar">
       <div className="wrap section-y flex flex-wrap items-center gap-x-[88px] gap-y-12">
         <div className="min-w-0 flex-[1_1_440px] max-sm:basis-full">
-          <h2 className="mb-6 text-[clamp(52px,7.4vw,104px)] leading-[0.95] font-bold tracking-[-0.04em] text-balance">
+          <h2
+            data-reveal
+            className="mb-6 text-[clamp(52px,7.4vw,104px)] leading-[0.95] font-bold tracking-[-0.04em] text-balance">
             Págalo con nosotros.
           </h2>
-          <p className="mb-8 max-w-[27em] text-[clamp(19px,1.6vw,22px)] leading-[1.6] text-pretty">
+          <p data-reveal className="mb-8 max-w-[27em] text-[clamp(19px,1.6vw,22px)] leading-[1.6] text-pretty">
             Somos Aureo. Pagamos tu recibo por ti y te avisamos cuando está listo.
           </p>
-          <h3 className="mb-[18px] border-t-[3px] border-tinta pt-6 text-[19px] leading-[26px] font-bold">
+          <h3 data-reveal className="mb-[18px] border-t-[3px] border-tinta pt-6 text-[19px] leading-[26px] font-bold">
             Para pagarlo, debes mandarnos por WhatsApp:
           </h3>
-          <ul className="mb-[34px] flex flex-col gap-4">
-            {requirements.map(({ title, detail }) => (
-              <li key={title} className="flex items-start gap-3.5">
+          <ul data-reveal="list" className="mb-[34px] flex flex-col gap-4">
+            {requirements.map(({ title, detail }, index) => (
+              <li
+                key={title}
+                style={{ "--i": index * 2 } as CSSProperties}
+                className="flex items-start gap-3.5"
+              >
                 <CheckIcon />
                 <div>
                   <p className="text-[clamp(20px,1.8vw,24px)] leading-[30px] font-bold">
@@ -44,6 +50,7 @@ export function PayWithUs() {
 function ChatExample() {
   return (
     <div
+      data-reveal="chat"
       role="img"
       aria-label="Ejemplo de conversación: una clienta manda su nombre, su apellido, su recibo de internet y el comprobante de transferencia, y Aureo le confirma el pago"
       className="mx-auto flex max-w-[480px] min-w-0 flex-[1_1_360px] flex-col gap-3 rounded-[32px] bg-tinta px-[clamp(16px,2vw,24px)] pt-[22px] pb-7 max-sm:basis-full"
@@ -58,11 +65,11 @@ function ChatExample() {
         />
         <span className="text-[19px] font-bold">Aureo</span>
       </div>
-      <Bubble mine>
+      <Bubble mine at={0.3}>
         Hola, soy <strong>María López</strong>. Quiero pagar mi recibo de internet
         de $25, el 4410&nbsp;2287.
       </Bubble>
-      <Bubble mine>
+      <Bubble mine at={1.1}>
         <div className="flex items-center gap-3.5">
           <ReceiptIcon />
           <div>
@@ -71,8 +78,8 @@ function ChatExample() {
           </div>
         </div>
       </Bubble>
-      <Bubble>¡Con gusto, María! Lo pagamos y te aviso.</Bubble>
-      <Bubble>
+      <Bubble at={2.6} typing>¡Con gusto, María! Lo pagamos y te aviso.</Bubble>
+      <Bubble at={4.4} typing>
         <div className="flex flex-col gap-2.5">
           <p>Hola María López.</p>
           <p>
@@ -82,20 +89,41 @@ function ChatExample() {
           <p>Gracias por confiar en nosotros.</p>
         </div>
       </Bubble>
-      <Bubble mine>¡Y sin salir de casa! Gracias.</Bubble>
+      <Bubble mine at={5.6}>¡Y sin salir de casa! Gracias.</Bubble>
     </div>
   );
 }
 
-function Bubble({ mine, children }: { mine?: boolean; children: ReactNode }) {
+type BubbleProps = {
+  mine?: boolean;
+  /** Segundos desde que el chat aparece en pantalla. */
+  at: number;
+  /** Muestra "escribiendo…" justo antes. */
+  typing?: boolean;
+  children: ReactNode;
+};
+
+function Bubble({ mine, at, typing, children }: BubbleProps) {
   const side = mine
-    ? "self-end rounded-br-[5px] bg-bruma"
-    : "self-start rounded-bl-[5px] bg-white";
+    ? "origin-bottom-right rounded-br-[5px] bg-bruma"
+    : "origin-bottom-left rounded-bl-[5px] bg-white";
   return (
     <div
-      className={`max-w-[86%] rounded-[20px] px-[18px] py-3.5 text-base leading-[23px] ${side}`}
+      style={{ "--at": `${at}s` } as CSSProperties}
+      className={`relative max-w-[86%] ${mine ? "self-end" : "self-start"}`}
     >
-      {children}
+      {typing && (
+        <span className="typing absolute top-0 left-0 flex gap-1.5 rounded-[20px] rounded-bl-[5px] bg-white px-[18px] py-[19px]">
+          <i />
+          <i />
+          <i />
+        </span>
+      )}
+      <div
+        className={`bubble rounded-[20px] px-[18px] py-3.5 text-base leading-[23px] ${side}`}
+      >
+        {children}
+      </div>
     </div>
   );
 }

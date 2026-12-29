@@ -20,7 +20,7 @@ export function ButtonLink({ href, variant, whatsapp, children }: Props) {
     <a
       href={href}
       {...(external && { target: "_blank", rel: "noopener noreferrer" })}
-      className={`inline-flex min-h-[54px] items-center justify-center gap-2.5 rounded-full px-7 text-[17px] font-semibold transition-colors ${variants[variant]}`}
+      className={`group inline-flex min-h-[54px] items-center justify-center gap-2.5 rounded-full px-7 text-[17px] font-semibold transition-[background-color,scale] duration-200 hover:scale-[1.04] active:scale-[0.97] ${variants[variant]}`}
     >
       {whatsapp && <ChatIcon />}
       {children}
@@ -32,6 +32,7 @@ function ChatIcon() {
   return (
     <svg
       aria-hidden="true"
+      className="transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110"
       width="22"
       height="22"
       viewBox="0 0 24 24"

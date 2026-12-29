@@ -21,6 +21,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* La barra fija no tapa el inicio de cada sección. */
+  scroll-padding-top: 68px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -64,4 +66,171 @@ body {
   font-size: 18px;
   line-height: 1.6;
   text-wrap: pretty;
+}
+
+/* ---------- Movimiento ----------
+   ScrollReveal pone data-state="hidden" en lo que aún no se ve
+   y "shown" cuando entra en pantalla. --i escalona a los hijos. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .enter {
+    animation: enter 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+
+  .enter-scene {
+    animation: enter-scene 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s backwards;
+  }
+
+  .pulse {
+    animation: pulse 2.4s ease-out infinite;
+  }
+
+  [data-state] {
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  /* Un bloque entero */
+  :is([data-reveal="true"], [data-reveal="left"], [data-reveal="right"], [data-reveal="ticket"])[data-state] {
+    transition:
+      opacity 0.7s var(--ease),
+      transform 0.7s var(--ease);
+  }
+  [data-reveal="true"][data-state="hidden"] {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  [data-reveal="left"][data-state="hidden"] {
+    opacity: 0;
+    transform: translateX(-48px);
+  }
+  [data-reveal="right"][data-state="hidden"] {
+    opacity: 0;
+    transform: translateX(80px) rotate(8deg);
+  }
+  [data-reveal="ticket"][data-state="hidden"] {
+    opacity: 0;
+    transform: translateY(40px) rotate(-3deg);
+  }
+
+  /* Hijos en cascada */
+  :is([data-reveal="list"], [data-reveal="pop"])[data-state] > * {
+    transition:
+      opacity 0.5s var(--ease),
+      transform 0.5s var(--spring);
+    transition-delay: calc(var(--i, 0) * 45ms);
+  }
+  [data-reveal="list"][data-state="hidden"] > * {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  [data-reveal="pop"][data-state="hidden"] > * {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+
+  /* Pasos: se traza la línea y salta el número */
+  [data-reveal="steps"][data-state] .step-line {
+    transition: transform 0.8s var(--ease) calc(var(--i) * 110ms);
+  }
+  [data-reveal="steps"][data-state] .step-number {
+    transition:
+      opacity 0.4s calc(var(--i) * 110ms + 200ms),
+      transform 0.6s var(--spring) calc(var(--i) * 110ms + 200ms);
+  }
+  [data-reveal="steps"][data-state="hidden"] .step-line {
+    transform: scaleX(0);
+  }
+  [data-reveal="steps"][data-state="hidden"] .step-number {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+
+  /* Chat: los mensajes llegan uno por uno */
+  [data-reveal="chat"][data-state] {
+    transition:
+      opacity 0.6s var(--ease),
+      transform 0.6s var(--ease);
+  }
+  [data-reveal="chat"][data-state="hidden"] {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  [data-reveal="chat"][data-state="hidden"] .bubble {
+    opacity: 0;
+  }
+  [data-reveal="chat"][data-state="shown"] .bubble {
+    animation: bubble 0.4s var(--spring) var(--at) backwards;
+  }
+  [data-reveal="chat"][data-state="shown"] .typing {
+    animation: typing 1.2s linear calc(var(--at) - 1.2s);
+  }
+}
+
+.typing {
+  opacity: 0;
+}
+
+.typing i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-marea);
+  animation: dot 0.9s ease-in-out infinite alternate;
+}
+
+.typing i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+@keyframes enter-scene {
+  from {
+    opacity: 0;
+    transform: translateX(6%);
+  }
+}
+
+@keyframes bubble {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+}
+
+@keyframes typing {
+  0% {
+    opacity: 0;
+  }
+  15%,
+  99% {
+    opacity: 1;
+  }
+}
+
+@keyframes dot {
+  to {
+    opacity: 0.3;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes pulse {
+  from {
+    box-shadow: 0 0 0 0 rgb(22 58 74 / 0.45);
+  }
+  70%,
+  to {
+    box-shadow: 0 0 0 18px rgb(22 58 74 / 0);
+  }
 }

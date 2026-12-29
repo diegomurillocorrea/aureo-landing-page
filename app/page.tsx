@@ -3,14 +3,17 @@ import { Fees } from "@/components/fees";
 import { Footer } from "@/components/footer";
 import { Games } from "@/components/games";
 import { Hero } from "@/components/hero";
+import { Navbar } from "@/components/navbar";
 import { PayWithUs } from "@/components/pay-with-us";
 import { Questions } from "@/components/questions";
+import { ScrollReveal } from "@/components/scroll-reveal";
 import { Services } from "@/components/services";
 import { Steps } from "@/components/steps";
 
 export default function Home() {
   return (
     <div id="inicio" className="overflow-x-clip">
+      <Navbar />
       <Hero />
       <main>
         <PayWithUs />
@@ -22,6 +25,7 @@ export default function Home() {
         <Closing />
       </main>
       <Footer />
+      <ScrollReveal />
     </div>
   );
 }

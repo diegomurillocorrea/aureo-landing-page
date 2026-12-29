@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { fees } from "@/lib/content";
 
 export function Fees() {
@@ -5,12 +6,12 @@ export function Fees() {
     <section id="comision" className="bg-white">
       <div className="wrap section-y flex flex-wrap items-center gap-x-[88px] gap-y-12">
         <div className="min-w-0 flex-[1_1_380px] max-sm:basis-full">
-          <h2 className="title mb-5">La comisión depende de cuánto pagas</h2>
-          <p className="copy mb-8 max-w-[28em] text-gris">
+          <h2 data-reveal className="title mb-5">La comisión depende de cuánto pagas</h2>
+          <p data-reveal className="copy mb-8 max-w-[28em] text-gris">
             Recibo pequeño, comisión pequeña. Y siempre sabes el total antes de
             pagar.
           </p>
-          <dl className="max-w-[400px] rounded-[22px] bg-ambar px-7 py-6 text-lg leading-7 tabular-nums">
+          <dl data-reveal="ticket" className="max-w-[400px] rounded-[22px] bg-ambar px-7 py-6 text-lg leading-7 tabular-nums">
             <div className="flex justify-between gap-4">
               <dt>Recibo de luz</dt>
               <dd className="font-bold">$35.00</dd>
@@ -37,9 +38,13 @@ export function Fees() {
                 </th>
               </tr>
             </thead>
-            <tbody>
-              {fees.map(({ amount, fee }) => (
-                <tr key={amount} className="border-b border-bruma">
+            <tbody data-reveal="list">
+              {fees.map(({ amount, fee }, index) => (
+                <tr
+                  key={amount}
+                  style={{ "--i": index * 2 } as CSSProperties}
+                  className="border-b border-bruma"
+                >
                   <th
                     scope="row"
                     className="py-[17px] text-left text-[clamp(17px,1.5vw,20px)] leading-[1.3] font-semibold"
@@ -53,7 +58,7 @@ export function Fees() {
               ))}
             </tbody>
           </table>
-          <p className="copy mt-5 font-semibold">
+          <p data-reveal className="copy mt-5 font-semibold">
             De ahí en adelante, $1 más por cada $50.
           </p>
         </div>
