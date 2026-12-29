@@ -8,11 +8,13 @@ import { PayWithUs } from "@/components/pay-with-us";
 import { Questions } from "@/components/questions";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { Services } from "@/components/services";
+import { StructuredData } from "@/components/structured-data";
 import { Steps } from "@/components/steps";
 
 export default function Home() {
   return (
     <div id="inicio" className="overflow-x-clip">
+      <StructuredData />
       <Navbar />
       <Hero />
       <main>

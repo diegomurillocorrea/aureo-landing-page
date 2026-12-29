@@ -6,6 +6,23 @@ export const site = {
   gamesUrl: "",
 };
 
+/** Dirección pública. Se define con SITE_URL; en Vercel se detecta sola. */
+export const siteUrl = new URL(
+  process.env.SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "http://localhost:3000"),
+);
+
+export const seo = {
+  title: "Paga tus recibos sin hacer cola | Aureo El Salvador",
+  description:
+    "Luz, agua, teléfono, almacenes y financieras: mándanos tu recibo por WhatsApp y lo pagamos por ti. En efectivo o transferencia, con comisión desde $0.25.",
+  shareTitle: "Sáltate la cola. Pagamos tus recibos por ti.",
+  shareDescription:
+    "Manda tu recibo por WhatsApp y sigue con tu día. Luz, agua, teléfono y más, con comisión desde $0.25.",
+};
+
 const WHATSAPP_MESSAGE = [
   "Hola, quiero pagar un recibo.",
   "Mi nombre y apellido: ",

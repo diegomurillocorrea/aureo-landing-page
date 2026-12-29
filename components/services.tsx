@@ -22,7 +22,7 @@ export async function Services() {
           Todo esto lo puedes pagar con Aureo
         </h2>
         <p className="copy max-w-[420px] flex-[1_1_320px] text-gris">
-          Luz, teléfono, cable, créditos y catálogos.
+          Luz, agua, teléfono, almacenes y financieras.
         </p>
       </div>
       <ul

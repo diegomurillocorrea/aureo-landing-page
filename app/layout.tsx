@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Nunito_Sans } from "next/font/google";
+import { seo, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const nunito = Nunito_Sans({
@@ -7,21 +8,32 @@ const nunito = Nunito_Sans({
   subsets: ["latin"],
 });
 
-const title = "Aureo | Paga tus recibos sin hacer cola";
-const description =
-  "Mándanos tu recibo por WhatsApp y lo pagamos por ti. Luz, teléfono, cable, créditos y catálogos en El Salvador. En efectivo o por transferencia bancaria.";
-
 export const metadata: Metadata = {
-  title,
-  description,
+  metadataBase: siteUrl,
+  title: seo.title,
+  description: seo.description,
+  applicationName: "Aureo",
+  category: "finance",
+  alternates: { canonical: "/" },
   openGraph: {
-    title,
-    description,
+    title: seo.shareTitle,
+    description: seo.shareDescription,
+    url: "/",
     siteName: "Aureo",
     locale: "es_SV",
     type: "website",
   },
-  twitter: { card: "summary_large_image" },
+  twitter: {
+    card: "summary_large_image",
+    title: seo.shareTitle,
+    description: seo.shareDescription,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { "max-image-preview": "large", "max-snippet": -1 },
+  },
+  appleWebApp: { title: "Aureo", capable: true },
 };
 
 export const viewport: Viewport = {
