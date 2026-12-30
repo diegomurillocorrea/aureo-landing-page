@@ -37,7 +37,7 @@ async function GamesFrom({ source }: { source: () => Promise<Catalog> }) {
         </div>
         <ul
           data-reveal="pop"
-          className="grid grid-cols-[repeat(4,min(19vw,clamp(72px,8vw,112px)))] gap-[clamp(10px,1.4vw,18px)]"
+          className="grid grid-cols-[repeat(5,min((100vw-80px)/5,clamp(72px,8vw,112px)))] gap-[clamp(10px,1.4vw,18px)]"
         >
           {games.map((service, index) => (
             <LogoTile key={service.id} service={service} index={index * 2} />
