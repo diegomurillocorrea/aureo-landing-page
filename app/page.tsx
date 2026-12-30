@@ -6,6 +6,7 @@ import { Hero } from "@/components/hero";
 import { Navbar } from "@/components/navbar";
 import { PayWithUs } from "@/components/pay-with-us";
 import { Questions } from "@/components/questions";
+import { RefreshOnReturn } from "@/components/refresh-on-return";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { Services } from "@/components/services";
 import { StructuredData } from "@/components/structured-data";
@@ -28,6 +29,7 @@ export default function Home() {
       </main>
       <Footer />
       <ScrollReveal />
+      <RefreshOnReturn />
     </div>
   );
 }

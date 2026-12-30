@@ -1,5 +1,5 @@
-import type { CSSProperties } from "react";
-import { getServices } from "@/lib/services";
+import { type CSSProperties, Suspense } from "react";
+import { type Catalog, getServices, getServicesSnapshot } from "@/lib/services";
 import { whatsappHref } from "@/lib/site";
 import { LogoTile } from "./logo-tile";
 
@@ -9,8 +9,22 @@ function closingSpan(count: number, columns: number) {
   return free === 1 ? columns : free;
 }
 
-export async function Services() {
-  const { bills } = await getServices();
+/** "Agua, luz y teléfono." */
+function toSentence(categories: string[]) {
+  const text = new Intl.ListFormat("es").format(categories);
+  return text && `${text[0].toUpperCase()}${text.slice(1)}.`;
+}
+
+export function Services() {
+  return (
+    <Suspense fallback={<ServicesFrom source={getServicesSnapshot} />}>
+      <ServicesFrom source={getServices} />
+    </Suspense>
+  );
+}
+
+async function ServicesFrom({ source }: { source: () => Promise<Catalog> }) {
+  const { bills, categories } = await source();
 
   return (
     <section id="servicios" className="wrap section-y">
@@ -22,7 +36,7 @@ export async function Services() {
           Todo esto lo puedes pagar con Aureo
         </h2>
         <p className="copy max-w-[420px] flex-[1_1_320px] text-gris">
-          Luz, agua, teléfono, almacenes y financieras.
+          {toSentence(categories)}
         </p>
       </div>
       <ul

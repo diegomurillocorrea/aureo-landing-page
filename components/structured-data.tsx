@@ -1,10 +1,10 @@
 import { questions } from "@/lib/content";
-import { getServices } from "@/lib/services";
+import { getServicesSnapshot } from "@/lib/services";
 import { seo, site, siteUrl } from "@/lib/site";
 
 /** Datos que leen los buscadores: quién es Aureo, qué paga y sus preguntas. */
 export async function StructuredData() {
-  const { bills } = await getServices();
+  const { bills } = await getServicesSnapshot();
   const home = siteUrl.href;
   const organization = `${home}#aureo`;
 

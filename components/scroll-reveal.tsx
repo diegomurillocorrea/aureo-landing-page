@@ -21,16 +21,30 @@ export function ScrollReveal() {
       { rootMargin: "0px 0px -12% 0px" },
     );
 
-    const elements = document.querySelectorAll("[data-reveal]");
-    for (const element of elements) {
-      if (element.getBoundingClientRect().top < innerHeight) continue;
-      element.setAttribute("data-state", "hidden");
-      observer.observe(element);
-    }
+    const watch = (root: ParentNode) => {
+      for (const element of root.querySelectorAll("[data-reveal]:not([data-state])")) {
+        if (element.getBoundingClientRect().top < innerHeight) continue;
+        element.setAttribute("data-state", "hidden");
+        observer.observe(element);
+      }
+    };
+    watch(document);
+
+    // Los servicios llegan de la base un instante después que el resto.
+    const additions = new MutationObserver((records) => {
+      const added = records.some(({ addedNodes }) =>
+        [...addedNodes].some((node) => node instanceof Element),
+      );
+      if (added) watch(document);
+    });
+    additions.observe(document.body, { childList: true, subtree: true });
 
     return () => {
+      additions.disconnect();
       observer.disconnect();
-      for (const element of elements) element.removeAttribute("data-state");
+      for (const element of document.querySelectorAll("[data-state]")) {
+        element.removeAttribute("data-state");
+      }
     };
   }, []);
 

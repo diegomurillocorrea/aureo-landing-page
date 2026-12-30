@@ -1,11 +1,20 @@
-import { getServices } from "@/lib/services";
+import { Suspense } from "react";
+import { type Catalog, getServices, getServicesSnapshot } from "@/lib/services";
 import { site } from "@/lib/site";
 import { ButtonLink } from "./button-link";
 import { LogoTile } from "./logo-tile";
 
 /** Aureo Games es otra marca: aquí solo se menciona, sin mezclarla con los recibos. */
-export async function Games() {
-  const { games } = await getServices();
+export function Games() {
+  return (
+    <Suspense fallback={<GamesFrom source={getServicesSnapshot} />}>
+      <GamesFrom source={getServices} />
+    </Suspense>
+  );
+}
+
+async function GamesFrom({ source }: { source: () => Promise<Catalog> }) {
+  const { games } = await source();
   if (games.length === 0) return null;
 
   return (

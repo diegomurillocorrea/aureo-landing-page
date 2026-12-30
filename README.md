@@ -8,7 +8,7 @@ npm run dev
 
 - `lib/site.ts`: número de WhatsApp y dirección de Aureo Games.
 - `lib/content.ts`: comisiones, pasos y preguntas.
-- `lib/services.ts`: servicios y juegos, leídos de la base de Aureo cada minuto.
+- `lib/services.ts`: servicios y juegos, leídos de la base de Aureo en cada visita.
 - `components/`: una sección por archivo.
 - `public/services/` y `public/games/`: versiones recortadas de algunos logos (`lib/retouched-logos.ts`).
 
